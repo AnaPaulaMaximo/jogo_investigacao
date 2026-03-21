@@ -14,19 +14,24 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        cork: {
-          DEFAULT: "#c89b6d",
-          dark: "#5a3e2b",
-          light: "#dcb285",
+        wood: {
+          dark: "#2A1810",
+          DEFAULT: "#3E2723",
+          light: "#5C3A21",
         },
         paper: {
-          DEFAULT: "#f5f5f5",
-          yellow: "#f4e285",
-          green: "#aee39a",
-          pink: "#f2a3ba",
+          DEFAULT: "#F4E4C1",
+          dark: "#D4C4A1",
+          light: "#FFF8E7",
         },
-        accent: {
-          red: "#b30000",
+        ink: {
+          black: "#111111",
+          faded: "#333333",
+          red: "#8B0000",
+        },
+        brass: {
+          DEFAULT: "#B8860B",
+          light: "#DAA520",
         }
       },
       fontFamily: {
@@ -35,8 +40,9 @@ export default {
         sans: ['var(--font-inter)', 'sans-serif'],
       },
       backgroundImage: {
-        'corkboard-pattern': "url('/cork-pattern.png')",
-        'paper-texture': "url('/paper-texture.png')",
+        'vintage-wallpaper': "repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 10px)",
+        'cork-texture': "radial-gradient(circle, #3E2723 10%, transparent 20%), radial-gradient(circle, #3E2723 10%, transparent 20%)",
+        'wood-texture': "linear-gradient(to bottom, #2A1810, #3E2723, #2A1810)",
       }
     },
   },

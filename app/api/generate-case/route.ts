@@ -18,7 +18,8 @@ export async function POST(req: Request) {
           "idade": 0,
           "descricao": "...",
           "causa_da_morte": "...",
-          "local_do_crime": "..."
+          "local_do_crime": "...",
+          "historia_background": "Um breve parágrafo (3 ou 4 frases) narrando como a vítima foi encontrada, o estado do corpo, ferimentos aparentes e o contexto do local do crime para o início da investigação."
         },
         "suspeitos": [
             {

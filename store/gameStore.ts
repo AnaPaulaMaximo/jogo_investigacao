@@ -30,6 +30,7 @@ export interface CaseData {
     descricao: string;
     causa_da_morte: string;
     local_do_crime: string;
+    historia_background: string;
   };
   suspeitos: Suspect[];
   pistas: Clue[];
@@ -56,9 +57,11 @@ interface GameState {
   notes: string;
   chatHistory: Record<string, ChatMessage[]>;
   accusationResult: { success: boolean; message: string } | null;
+  showBriefing: boolean;
 
   // Actions
   setStatus: (status: GameState['status']) => void;
+  setShowBriefing: (show: boolean) => void;
   setCaseData: (data: CaseData) => void;
   updatePosition: (id: string, pos: Position) => void;
   addConnection: (fromId: string, toId: string) => void;
@@ -79,8 +82,10 @@ export const useGameStore = create<GameState>()(
       notes: '',
       chatHistory: {},
       accusationResult: null,
+      showBriefing: false,
 
       setStatus: (status) => set({ status }),
+      setShowBriefing: (show) => set({ showBriefing: show }),
       setCaseData: (data) => {
         // Inicializa posições aleatórias viáveis para visualização inicial no quadro
         const positions: Record<string, Position> = {};
@@ -91,7 +96,7 @@ export const useGameStore = create<GameState>()(
            positions[p.id] = { x: 50 + ((idx % 4) * 220), y: 400 + Math.floor(idx / 4) * 250 };
         });
 
-        set({ caseData: data, positions, status: 'playing', connections: [], notes: '', chatHistory: {}, accusationResult: null });
+        set({ caseData: data, positions, status: 'playing', connections: [], notes: '', chatHistory: {}, accusationResult: null, showBriefing: true });
       },
       updatePosition: (id, pos) => set((state) => ({
         positions: { ...state.positions, [id]: pos }

@@ -1,16 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useGameStore } from '@/store/gameStore';
-import { Loader2, Search } from 'lucide-react';
+import { Loader2, Search, Type, Hourglass } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function StartScreen() {
-  const { setStatus, setCaseData } = useGameStore();
+  const { status, setStatus, setCaseData } = useGameStore();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
   const generateCase = async () => {
+    if (isLoading) return;
     setIsLoading(true);
     setError('');
     setStatus('generating');
@@ -25,60 +26,73 @@ export default function StartScreen() {
 
       setCaseData(data);
     } catch (err: any) {
-      setError(err.message || 'Falha na conexão com o Gemini API.');
+      setError(err.message || 'Falha na conexão com o sistema central.');
       setStatus('idle');
     } finally {
       setIsLoading(false);
     }
   };
 
+  useEffect(() => {
+    if (status === 'idle') {
+      generateCase();
+    }
+  }, []);
+
   return (
-    <div className="fixed inset-0 bg-corkboard-pattern bg-cover bg-center flex items-center justify-center z-50">
-      <div className="absolute inset-0 bg-black/60 pointer-events-none" />
+    <div className="fixed inset-0 bg-wood-dark flex items-center justify-center z-50">
+      <div className="absolute inset-0 bg-wood-texture opacity-100 pointer-events-none" />
+      <div className="absolute inset-0 bg-vintage-wallpaper opacity-30 pointer-events-none" />
       
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-paper p-10 rounded-sm shadow-2xl relative max-w-lg w-full text-center border-2 border-gray-300 transform -rotate-1"
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="paper-card p-10 relative max-w-lg w-full text-center z-10 mx-4"
       >
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 bg-black/10 flex justify-center pt-1 shadow-sm">
-           <div className="w-16 h-3 bg-red-800 opacity-60 rounded-full" />
+        <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 wax-seal flex items-center justify-center">
+           <Search className="text-paper drop-shadow-sm w-8 h-8" />
         </div>
 
-        <h1 className="text-5xl font-typewriter font-bold text-gray-900 mb-2 uppercase tracking-tighter">
-          Arquivo Confidencial
-        </h1>
-        <h2 className="text-xl font-handwritten text-accent-red mb-8">
-          Departamento de Homicídios
-        </h2>
+        <div className="mt-8 mb-6 border-b-2 border-ink-faded/20 pb-6 relative">
+          <h1 className="text-3xl font-typewriter font-bold text-ink-black mb-2 uppercase tracking-[0.1em] vintage-glow px-2">
+            ARQUIVO CONFIDENCIAL
+          </h1>
+          <h2 className="text-xs font-sans font-bold text-ink-red tracking-widest uppercase mt-4">
+            Departamento de Investigação
+          </h2>
+        </div>
 
-        <p className="text-gray-700 font-sans mb-8">
-          Você foi designado para um novo caso. A inteligência artificial irá gerar um cenário de assassinato completamente único agora.
-        </p>
+        <div className="bg-paper-dark border border-ink-faded/30 p-5 mb-8 text-left font-typewriter text-ink-faded text-sm h-36 overflow-hidden shadow-inner">
+          <div className="flex items-center gap-2 font-bold text-ink-black border-b border-ink-black/20 pb-2 mb-3">
+            <Type size={16} />
+            <span>TELEGRAMA...</span>
+          </div>
+          <p className="leading-relaxed text-ink-black/80">
+            * Contatando detetive local...<br/>
+            * Recolhendo depoimentos e cena do crime...<br/>
+            * Preparando quadro de anotações...
+          </p>
+        </div>
 
         {error && (
-          <div className="bg-red-100 text-red-800 p-3 mb-6 font-sans text-sm border-l-4 border-red-600">
-            {error}
+          <div className="bg-ink-red/10 text-ink-red p-4 mb-6 font-typewriter text-xs border border-ink-red/30 flex flex-col items-start gap-3 text-left">
+            <span><strong>[FALHA POSTAL]</strong> {error}</span>
+            <button 
+              onClick={generateCase}
+              className="px-4 py-2 bg-ink-red hover:bg-red-900 text-paper transition-colors uppercase tracking-wider font-bold w-full"
+            >
+              Solicitar Novamente
+            </button>
           </div>
         )}
 
-        <button 
-          onClick={generateCase}
-          disabled={isLoading}
-          className="bg-cork-dark hover:bg-black text-white px-8 py-4 font-typewriter text-lg tracking-widest uppercase flex items-center justify-center gap-3 w-full transition-colors border-2 border-transparent focus:border-white shadow-lg disabled:opacity-70 disabled:cursor-not-allowed"
-        >
-          {isLoading ? (
-            <>
-              <Loader2 className="animate-spin" size={24} />
-              Gerando Arquivo...
-            </>
-          ) : (
-             <>
-              <Search size={24} />
-              Abrir Novo Caso
-            </>
-          )}
-        </button>
+        {(!error || isLoading) && (
+          <div className="w-full bg-paper border border-ink-black/30 p-4 font-typewriter font-bold tracking-widest uppercase flex items-center justify-center gap-3 relative shadow-inner text-ink-black">
+             <Hourglass className="animate-spin text-ink-red" size={20} />
+             <span className="text-sm">Reunindo Evidências...</span>
+          </div>
+        )}
       </motion.div>
     </div>
   );
